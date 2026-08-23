@@ -10,10 +10,7 @@ export const config = {
     brevoApiKey: process.env.BREVO_API_KEY || '',
     brevoFromEmail: process.env.BREVO_FROM_EMAIL || 'cineticket7@gmail.com',
     brevoFromName: process.env.BREVO_FROM_NAME || 'CineTicket',
-    appBaseUrl: process.env.APP_BASE_URL || 'http://localhost:5173',
-    cloudinaryCloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
-    cloudinaryApiKey: process.env.CLOUDINARY_API_KEY || '',
-    cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET || ''
+    appBaseUrl: process.env.APP_BASE_URL || 'http://localhost:5173'
 };
 
 if (!config.databaseUrl) {

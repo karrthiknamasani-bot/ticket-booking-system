@@ -1,6 +1,5 @@
 import express from 'express';
 import cors from 'cors';
-import path from 'path';
 import { healthRouter } from './routes/health.js';
 import { authRouter } from './routes/auth.js';
 import { testRouter } from './routes/test.js';
@@ -28,9 +27,6 @@ export const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(requestLogger);
-
-// Serve uploaded static files
-app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
 
 app.get('/healthz', (_req, res) => {
     res.status(200).json({ status: 'ok' });

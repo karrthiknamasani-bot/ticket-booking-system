@@ -79,8 +79,8 @@ describe('CineTicket F9.2: Organiser Row Pricing + Customer Theatres & Showtimes
 
         // 4. Create Published Event
         const eventRes = await pool.query(`
-            INSERT INTO Events (title, type, organiser_id, description, status, poster_url)
-            VALUES ('Avengers Endgame', 'MOVIE', $1, 'Marvel Studios Epic', 'PUBLISHED', '/uploads/posters/b31826e5-dd0d-44ac-b918-a3436024f1d9.webp')
+            INSERT INTO Events (title, type, organiser_id, description, status)
+            VALUES ('Avengers Endgame', 'MOVIE', $1, 'Marvel Studios Epic', 'PUBLISHED')
             RETURNING id
         `, [organiserId]);
         testEventId = eventRes.rows[0].id;

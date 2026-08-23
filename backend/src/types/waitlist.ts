@@ -20,7 +20,6 @@ export interface WaitlistDTO {
     status: 'ACTIVE' | 'FULFILLED' | 'CANCELLED';
     updated_at: string;
     event_title?: string;
-    event_poster_url?: string | null;
     venue_name?: string;
     category_name?: string;
     start_time?: string;
@@ -43,7 +42,6 @@ export interface WaitlistOfferDTO {
     venue_id?: string;
     event_title?: string;
     event_type?: string;
-    event_poster_url?: string | null;
     venue_name?: string;
     category_name?: string;
     start_time?: string;

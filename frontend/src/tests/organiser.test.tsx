@@ -28,7 +28,6 @@ vi.mock('../api/organiser', () => ({
         getEvent: vi.fn(),
         createEvent: vi.fn(),
         updateEvent: vi.fn(),
-        uploadPoster: vi.fn(),
         publishEvent: vi.fn(),
         getVenues: vi.fn(),
         getVenue: vi.fn(),
@@ -141,7 +140,7 @@ describe('Task F8: Frontend Organiser Workspace Tests', () => {
         });
     });
 
-    it('3. Create Event Form creates draft event and handles poster file upload', async () => {
+    it('3. Create Event Form creates draft event', async () => {
         const mockVenues: OrganiserVenue[] = [
             {
                 id: 'ven-1',

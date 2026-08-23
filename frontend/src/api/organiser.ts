@@ -13,8 +13,6 @@ import {
     EventFullSummary
 } from '../types/organiser';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
-
 export const organiserApi = {
     // Dashboard metrics
     getDashboardMetrics: (): Promise<OrganiserDashboardMetrics> => {
@@ -44,29 +42,6 @@ export const organiserApi = {
 
     deleteEvent: (eventId: string): Promise<{ message: string }> => {
         return api.delete<{ message: string }>(`/organiser/events/${eventId}`);
-    },
-
-    uploadPoster: async (eventId: string, file: File): Promise<{ message: string; poster_url: string; event: OrganiserEvent }> => {
-        const formData = new FormData();
-        formData.append('poster', file);
-
-        const token = localStorage.getItem('cineticket_token');
-        const response = await fetch(`${API_BASE_URL}/organiser/events/${eventId}/poster`, {
-            method: 'POST',
-            headers: {
-                ...(token ? { Authorization: `Bearer ${token}` } : {})
-            },
-            body: formData
-        });
-
-        if (!response.ok) {
-            const errJson = await response.json().catch(() => ({}));
-            const err: any = new Error(errJson.error || 'Failed to upload poster image');
-            err.status = response.status;
-            throw err;
-        }
-
-        return response.json();
     },
 
     publishEvent: (eventId: string): Promise<{ message: string; event: OrganiserEvent }> => {

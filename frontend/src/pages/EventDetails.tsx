@@ -5,7 +5,6 @@ import { ErrorState } from '../components/customer/ErrorState';
 import { WaitlistModal } from '../components/customer/WaitlistModal';
 import { customerApi } from '../api/customer';
 import { Event, CustomerTheatreGroup } from '../types/customer';
-import { getAssetUrl } from '../utils/assets';
 import {
     Clapperboard,
     Music,
@@ -124,13 +123,13 @@ export const EventDetails: React.FC = () => {
                             {/* Decorative Glow */}
                             <div className="absolute top-0 right-0 w-80 h-80 bg-[#7C5CFF]/10 rounded-full blur-3xl pointer-events-none" />
 
-                            {event.poster_url ? (
-                                <img
-                                    src={getAssetUrl(event.poster_url)}
-                                    alt={event.title}
-                                    className="w-32 sm:w-44 h-48 sm:h-64 object-cover rounded-2xl border border-[#272B35] shadow-xl shrink-0 z-10"
-                                />
-                            ) : null}
+                            <div className={`w-24 h-24 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center shrink-0 z-10 shadow-lg border ${
+                                isMovie 
+                                    ? 'bg-[#7C5CFF]/15 text-[#7C5CFF] border-[#7C5CFF]/30' 
+                                    : 'bg-[#22D3EE]/15 text-[#22D3EE] border-[#22D3EE]/30'
+                            }`}>
+                                {isMovie ? <Clapperboard className="w-12 h-12 sm:w-16 sm:h-16" /> : <Music className="w-12 h-12 sm:w-16 sm:h-16" />}
+                            </div>
 
                             <div className="relative z-10 flex-1 space-y-4 text-left">
                                 <div className="flex items-center gap-2">

@@ -60,7 +60,6 @@ const mockWaitlists: CustomerWaitlist[] = [
         joined_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
         event_title: 'Interstellar IMAX Experience',
-        event_poster_url: 'https://example.com/poster.jpg',
         venue_name: 'PVR IMAX Screen 1',
         category_name: 'VIP Recliner',
         queue_position: 1,

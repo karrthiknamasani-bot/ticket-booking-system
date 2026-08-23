@@ -5,7 +5,6 @@ export interface OrganiserEvent {
     id: string;
     title: string;
     description?: string | null;
-    poster_url?: string | null;
     organiser_id: string;
     type: EventType;
     status: EventStatus;
@@ -21,14 +20,12 @@ export interface OrganiserEvent {
 export interface CreateEventPayload {
     title: string;
     description?: string;
-    poster_url?: string;
     type: EventType;
 }
 
 export interface UpdateEventPayload {
     title?: string;
     description?: string;
-    poster_url?: string;
     type?: EventType;
     status?: EventStatus;
 }

@@ -1,4 +1,3 @@
-import { getAssetUrl } from '../../utils/assets';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Event } from '../../types/customer';
@@ -18,32 +17,22 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
             data-testid={`event-card-${event.id}`}
         >
             {/* Visual Header Banner */}
-            <div className={`h-44 w-full relative flex items-center justify-center overflow-hidden ${
+            <div className={`h-40 w-full relative flex items-center justify-center overflow-hidden ${
                 isMovie
                     ? 'bg-gradient-to-br from-[#1F1934] via-[#161226] to-[#111318]'
                     : 'bg-gradient-to-br from-[#0F232D] via-[#0C1B23] to-[#111318]'
             }`}>
-                {event.poster_url ? (
-                    <img
-                        src={getAssetUrl(event.poster_url)}
-                        alt={event.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                ) : (
-                    <>
-                        {/* Decorative Pattern Lines */}
-                        <div className="absolute inset-0 bg-[radial-gradient(#272B35_1px,transparent_1px)] [background-size:16px_16px] opacity-40" />
+                {/* Decorative Pattern Lines */}
+                <div className="absolute inset-0 bg-[radial-gradient(#272B35_1px,transparent_1px)] [background-size:16px_16px] opacity-40" />
 
-                        {/* Big Center Icon */}
-                        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-lg ${
-                            isMovie
-                                ? 'bg-[#7C5CFF]/20 text-[#7C5CFF] border border-[#7C5CFF]/30'
-                                : 'bg-[#22D3EE]/20 text-[#22D3EE] border border-[#22D3EE]/30'
-                        }`}>
-                            {isMovie ? <Clapperboard className="w-7 h-7" /> : <Music className="w-7 h-7" />}
-                        </div>
-                    </>
-                )}
+                {/* Big Center Icon */}
+                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-lg ${
+                    isMovie
+                        ? 'bg-[#7C5CFF]/20 text-[#7C5CFF] border border-[#7C5CFF]/30'
+                        : 'bg-[#22D3EE]/20 text-[#22D3EE] border border-[#22D3EE]/30'
+                }`}>
+                    {isMovie ? <Clapperboard className="w-7 h-7" /> : <Music className="w-7 h-7" />}
+                </div>
 
                 {/* Dark gradient overlay for tags legibility */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111318] via-transparent to-black/60 pointer-events-none" />

@@ -14,7 +14,6 @@ vi.mock('../api/customer', () => ({
             title: 'Avengers Endgame',
             type: 'MOVIE',
             description: 'Part of the journey is the end.',
-            poster_url: '/uploads/posters/avengers.webp',
             status: 'PUBLISHED',
             created_at: new Date().toISOString()
         }),
@@ -102,7 +101,7 @@ vi.mock('../auth/AuthContext', () => ({
 }));
 
 describe('CineTicket F9.2: Frontend Theatres & Showtimes Discovery Suite', () => {
-    it('1. EventDetails renders movie hero with poster, date selector tabs, and theatre grouping', async () => {
+    it('1. EventDetails renders movie hero, date selector tabs, and theatre grouping', async () => {
         render(
             <MemoryRouter initialEntries={['/events/ev-1']}>
                 <Routes>

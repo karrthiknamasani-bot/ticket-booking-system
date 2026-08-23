@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { OrganiserNavbar } from '../../components/organiser/OrganiserNavbar';
-import { PosterUpload } from '../../components/organiser/PosterUpload';
 import { Button } from '../../components/ui/Button';
 import { Alert } from '../../components/ui/Alert';
 import { organiserApi } from '../../api/organiser';
@@ -15,7 +14,6 @@ export const OrganiserCreateEvent: React.FC = () => {
     const [type, setType] = useState<EventType>('MOVIE');
     const [description, setDescription] = useState('');
     const [selectedVenueId, setSelectedVenueId] = useState<string>('');
-    const [posterFile, setPosterFile] = useState<File | null>(null);
 
     const [venues, setVenues] = useState<OrganiserVenue[]>([]);
     const [isLoadingVenues, setIsLoadingVenues] = useState(true);
@@ -58,16 +56,7 @@ export const OrganiserCreateEvent: React.FC = () => {
                 description: description.trim() || undefined
             });
 
-            // 2. If poster file was picked, upload it
-            if (posterFile) {
-                try {
-                    await organiserApi.uploadPoster(created.id, posterFile);
-                } catch (uploadErr: any) {
-                    console.error('Poster upload warning:', uploadErr);
-                }
-            }
-
-            // 3. Navigate to Manage Shows for this event
+            // 2. Navigate to Manage Shows for this event
             navigate(`/organiser/events/${created.id}/shows`);
         } catch (err: any) {
             setErrorMessage(err.message || 'Failed to create event.');
@@ -85,7 +74,7 @@ export const OrganiserCreateEvent: React.FC = () => {
                         Create New Production
                     </h1>
                     <p className="text-xs sm:text-sm text-[#9CA3AF] mt-1">
-                        Step 1 of 2: Set event details and poster. You will schedule shows and pricing next.
+                        Step 1 of 2: Set event details. You will schedule shows and pricing next.
                     </p>
                 </div>
 
@@ -172,12 +161,6 @@ export const OrganiserCreateEvent: React.FC = () => {
                             className="w-full px-4 py-3 bg-[#111318] border border-[#272B35] rounded-xl text-white placeholder-[#6B7280] text-sm focus:outline-none focus:border-[#22D3EE] transition-colors resize-none"
                         />
                     </div>
-
-                    {/* Poster Upload Component */}
-                    <PosterUpload
-                        onFileSelected={(file) => setPosterFile(file)}
-                        disabled={isSubmitting}
-                    />
 
                     {/* Admin Venue Selection preview */}
                     <div className="space-y-2">

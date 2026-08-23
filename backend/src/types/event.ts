@@ -2,7 +2,6 @@ export interface Event {
     id: string;
     title: string;
     description?: string | null;
-    poster_url?: string | null;
     organiser_id: string;
     type: 'MOVIE' | 'CONCERT';
     status: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
@@ -13,14 +12,12 @@ export interface Event {
 export interface CreateEventRequestDTO {
     title: string;
     description?: string;
-    poster_url?: string;
     type: 'MOVIE' | 'CONCERT';
 }
 
 export interface UpdateEventRequestDTO {
     title?: string;
     description?: string;
-    poster_url?: string;
     type?: 'MOVIE' | 'CONCERT';
     status?: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 }

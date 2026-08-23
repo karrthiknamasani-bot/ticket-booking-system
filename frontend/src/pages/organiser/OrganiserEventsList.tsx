@@ -5,7 +5,6 @@ import { Button } from '../../components/ui/Button';
 import { Alert } from '../../components/ui/Alert';
 import { organiserApi } from '../../api/organiser';
 import { OrganiserEvent } from '../../types/organiser';
-import { getAssetUrl } from '../../utils/assets';
 import {
     PlusCircle,
     Clapperboard,
@@ -246,24 +245,20 @@ export const OrganiserEventsList: React.FC = () => {
                                     }`}
                                 >
                                     <div>
-                                        {/* Card Top: Poster + Title + Actions Button */}
+                                        {/* Card Top: Type Icon + Title + Actions Button */}
                                         <div className="flex items-start justify-between gap-3">
                                             <div className="flex items-start gap-3 flex-1 min-w-0">
-                                                {event.poster_url ? (
-                                                    <img
-                                                        src={getAssetUrl(event.poster_url)}
-                                                        alt={event.title}
-                                                        className="w-14 h-20 object-cover rounded-lg border border-[#272B35] shrink-0"
-                                                    />
-                                                ) : (
-                                                    <div className="w-14 h-20 bg-[#171A21] border border-[#272B35] rounded-lg flex items-center justify-center shrink-0">
-                                                        {event.type === 'MOVIE' ? (
-                                                            <Clapperboard className="w-5 h-5 text-gray-500" />
-                                                        ) : (
-                                                            <Music className="w-5 h-5 text-gray-500" />
-                                                        )}
-                                                    </div>
-                                                )}
+                                                <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border ${
+                                                    event.type === 'MOVIE' 
+                                                        ? 'bg-[#7C5CFF]/10 text-[#7C5CFF] border-[#7C5CFF]/20' 
+                                                        : 'bg-[#22D3EE]/10 text-[#22D3EE] border-[#22D3EE]/20'
+                                                }`}>
+                                                    {event.type === 'MOVIE' ? (
+                                                        <Clapperboard className="w-6 h-6" />
+                                                    ) : (
+                                                        <Music className="w-6 h-6" />
+                                                    )}
+                                                </div>
 
                                                 <div className="min-w-0 flex-1">
                                                     <div className="flex items-center gap-1.5 mb-1 flex-wrap">

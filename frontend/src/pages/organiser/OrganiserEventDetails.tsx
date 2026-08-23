@@ -1,4 +1,3 @@
-import { getAssetUrl } from '../../utils/assets';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { OrganiserNavbar } from '../../components/organiser/OrganiserNavbar';
@@ -113,17 +112,13 @@ export const OrganiserEventDetails: React.FC = () => {
                     <div className="space-y-8">
                         {/* Event Hero Card */}
                         <div className="bg-[#111318] border border-[#272B35] rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start">
-                            {event.poster_url ? (
-                                <img
-                                    src={getAssetUrl(event.poster_url)}
-                                    alt={event.title}
-                                    className="w-32 sm:w-40 h-48 sm:h-60 object-cover rounded-2xl border border-[#272B35] shadow-xl shrink-0"
-                                />
-                            ) : (
-                                <div className="w-32 sm:w-40 h-48 sm:h-60 rounded-2xl bg-[#171A21] border border-[#272B35] flex items-center justify-center text-[#9CA3AF] shrink-0">
-                                    {event.type === 'MOVIE' ? <Film className="w-10 h-10" /> : <Music className="w-10 h-10" />}
-                                </div>
-                            )}
+                            <div className={`w-24 h-24 sm:w-28 sm:h-28 rounded-2xl flex items-center justify-center shrink-0 border ${
+                                event.type === 'MOVIE' 
+                                    ? 'bg-[#22D3EE]/10 text-[#22D3EE] border-[#22D3EE]/20' 
+                                    : 'bg-[#7C5CFF]/10 text-[#7C5CFF] border-[#7C5CFF]/20'
+                            }`}>
+                                {event.type === 'MOVIE' ? <Film className="w-12 h-12" /> : <Music className="w-12 h-12" />}
+                            </div>
 
                             <div className="flex-1 space-y-4">
                                 <div className="flex flex-wrap items-center gap-2">

@@ -5,7 +5,6 @@ import { EventCard } from '../components/customer/EventCard';
 import { Event } from '../types/customer';
 import { AdminNavbar } from '../components/admin/AdminNavbar';
 import { OrganiserNavbar } from '../components/organiser/OrganiserNavbar';
-import { getAssetUrl } from '../utils/assets';
 
 vi.mock('../auth/AuthContext', () => ({
     useAuth: () => ({
@@ -19,22 +18,13 @@ vi.mock('../auth/AuthContext', () => ({
     })
 }));
 
-describe('CineTicket F9.1: Frontend Posters & Portal Navigation Suite', () => {
-    it('1. getAssetUrl helper prepends API_BASE_URL to relative upload paths and preserves external URLs', () => {
-        expect(getAssetUrl(null)).toBeUndefined();
-        expect(getAssetUrl(undefined)).toBeUndefined();
-        expect(getAssetUrl('https://images.unsplash.com/photo-123')).toBe('https://images.unsplash.com/photo-123');
-        expect(getAssetUrl('/uploads/posters/poster-1.webp')).toBe('http://localhost:3000/uploads/posters/poster-1.webp');
-        expect(getAssetUrl('uploads/posters/poster-2.png')).toBe('http://localhost:3000/uploads/posters/poster-2.png');
-    });
-
-    it('2. EventCard renders uploaded poster image using getAssetUrl', () => {
+describe('CineTicket F9.1: Frontend Clean Event Cards & Portal Navigation Suite', () => {
+    it('1. EventCard renders event title and movie category icon badge cleanly', () => {
         const mockEvent: Event = {
             id: 'ev-1',
             title: 'Interstellar IMAX',
             type: 'MOVIE',
             description: 'Sci-fi classic',
-            poster_url: '/uploads/posters/interstellar.webp',
             status: 'PUBLISHED',
             organiser_id: 'org-1',
             created_at: new Date().toISOString()
@@ -46,9 +36,8 @@ describe('CineTicket F9.1: Frontend Posters & Portal Navigation Suite', () => {
             </MemoryRouter>
         );
 
-        const img = screen.getByRole('img');
-        expect(img).toHaveAttribute('src', 'http://localhost:3000/uploads/posters/interstellar.webp');
-        expect(img).toHaveAttribute('alt', 'Interstellar IMAX');
+        expect(screen.getByText('Interstellar IMAX')).toBeInTheDocument();
+        expect(screen.getByText('MOVIE')).toBeInTheDocument();
     });
 
     it('3. AdminNavbar renders "Customer Portal" navigation link', () => {

@@ -7,7 +7,6 @@ export interface BookingConfirmationEmailData {
     bookingReference: string;
     eventTitle: string;
     eventType: string;
-    eventPosterUrl?: string | null;
     startTime: string | Date;
     endTime: string | Date;
     venueName: string;
@@ -26,7 +25,6 @@ export interface CancellationEmailData {
     bookingReference: string;
     eventTitle: string;
     eventType: string;
-    eventPosterUrl?: string | null;
     startTime: string | Date;
     endTime: string | Date;
     venueName: string;
@@ -45,7 +43,6 @@ export interface WaitlistOfferEmailData {
     token: string;
     eventTitle: string;
     eventType?: string;
-    eventPosterUrl?: string | null;
     venueName: string;
     categoryName: string;
     quantity: number;
@@ -239,12 +236,6 @@ export class EmailService {
             .map(s => `<span style="display:inline-block;background:#1e222d;color:#e2e8f0;padding:4px 10px;border-radius:6px;font-size:12px;margin:3px 4px 3px 0;border:1px solid #333a4d;">Seat ${s.row}${s.col}${s.categoryName ? ` · ${s.categoryName}` : ''}</span>`)
             .join(' ');
 
-        // Check if poster is an accessible public URL (not localhost / relative which Gmail proxy cannot reach)
-        const isPublicPoster = data.eventPosterUrl && 
-            data.eventPosterUrl.startsWith('http') && 
-            !data.eventPosterUrl.includes('localhost') && 
-            !data.eventPosterUrl.includes('127.0.0.1');
-
         const html = `
 <!DOCTYPE html>
 <html>
@@ -293,11 +284,6 @@ export class EmailService {
                             <table width="100%" cellpadding="0" cellspacing="0" style="background:#171a21;border-radius:12px;border:1px solid #272b35;margin-bottom:24px;">
                                 <tr>
                                     <td style="padding:20px;">
-                                        ${isPublicPoster ? `
-                                        <div style="margin-bottom:16px;text-align:center;">
-                                            <img src="${data.eventPosterUrl}" alt="${data.eventTitle}" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid #272b35;display:inline-block;" />
-                                        </div>
-                                        ` : ''}
                                         <div style="font-size:11px;font-weight:700;color:#7c5cff;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">
                                             ${data.eventType}
                                         </div>
@@ -604,11 +590,6 @@ export class EmailService {
             ? data.seats.map(s => `<span style="display:inline-block;background:#2d1e45;color:#d8b4fe;padding:4px 10px;border-radius:6px;font-size:12px;margin:3px 4px 3px 0;border:1px solid #581c87;">Seat ${s.row}${s.col}${s.categoryName ? ` · ${s.categoryName}` : ''}</span>`).join(' ')
             : `<span style="display:inline-block;background:#2d1e45;color:#d8b4fe;padding:4px 10px;border-radius:6px;font-size:12px;margin:3px 4px 3px 0;border:1px solid #581c87;">${data.quantity} × ${data.categoryName} Seat(s)</span>`;
 
-        const isPublicPoster = data.eventPosterUrl && 
-            data.eventPosterUrl.startsWith('http') && 
-            !data.eventPosterUrl.includes('localhost') && 
-            !data.eventPosterUrl.includes('127.0.0.1');
-
         const html = `
 <!DOCTYPE html>
 <html>
@@ -657,11 +638,6 @@ export class EmailService {
                             <table width="100%" cellpadding="0" cellspacing="0" style="background:#171a21;border-radius:12px;border:1px solid #272b35;margin-bottom:24px;">
                                 <tr>
                                     <td style="padding:20px;">
-                                        ${isPublicPoster ? `
-                                        <div style="margin-bottom:16px;text-align:center;">
-                                            <img src="${data.eventPosterUrl}" alt="${data.eventTitle}" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid #272b35;display:inline-block;" />
-                                        </div>
-                                        ` : ''}
                                         <div style="font-size:11px;font-weight:700;color:#a78bfa;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">
                                             ${data.eventType || 'MOVIE'} · EXCLUSIVE WAITLIST OFFER
                                         </div>

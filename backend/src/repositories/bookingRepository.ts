@@ -177,7 +177,6 @@ export class BookingRepository {
                     s.end_time,
                     e.title as event_title,
                     e.type as event_type,
-                    e.poster_url as event_poster_url,
                     v.name as venue_name,
                     u.email as customer_email
                 FROM Shows s
@@ -211,7 +210,6 @@ export class BookingRepository {
                 booking_reference: bookingRef,
                 event_title: ctx?.event_title || 'Event',
                 event_type: ctx?.event_type || 'MOVIE',
-                event_poster_url: ctx?.event_poster_url || null,
                 start_time: ctx?.start_time,
                 end_time: ctx?.end_time,
                 venue_name: ctx?.venue_name || 'Venue',
@@ -463,7 +461,7 @@ export class BookingRepository {
             await client.query('BEGIN');
 
             const bookingRes = await client.query(`
-                SELECT b.*, s.start_time, s.end_time, e.title as event_title, e.type as event_type, e.poster_url as event_poster_url, v.name as venue_name, u.email as customer_email
+                SELECT b.*, s.start_time, s.end_time, e.title as event_title, e.type as event_type, v.name as venue_name, u.email as customer_email
                 FROM Bookings b
                 JOIN Shows s ON b.show_id = s.id
                 JOIN Events e ON s.event_id = e.id
@@ -509,7 +507,6 @@ export class BookingRepository {
                 booking_reference: booking.booking_reference,
                 event_title: booking.event_title || 'Event',
                 event_type: booking.event_type || 'MOVIE',
-                event_poster_url: booking.event_poster_url || null,
                 start_time: booking.start_time,
                 end_time: booking.end_time,
                 venue_name: booking.venue_name || 'Venue',

@@ -155,7 +155,6 @@ export class WaitlistWorker {
                 SELECT 
                     e.title as event_title, 
                     e.type as event_type,
-                    e.poster_url as event_poster_url,
                     s.start_time,
                     s.end_time,
                     v.name as venue_name,
@@ -190,7 +189,6 @@ export class WaitlistWorker {
                 expires_at: expiresAt,
                 event_title: eventTitle,
                 event_type: meta?.event_type || 'MOVIE',
-                event_poster_url: meta?.event_poster_url || null,
                 start_time: meta?.start_time || null,
                 end_time: meta?.end_time || null,
                 venue_name: meta?.venue_name || 'Venue',

@@ -1,4 +1,3 @@
-import { getAssetUrl } from '../../utils/assets';
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { OrganiserNavbar } from '../../components/organiser/OrganiserNavbar';
@@ -184,18 +183,14 @@ export const OrganiserDashboard: React.FC = () => {
                                             className="bg-[#111318] border border-[#272B35] rounded-2xl p-5 space-y-4 hover:border-[#3B4252] transition-all flex flex-col justify-between"
                                         >
                                             <div className="space-y-3">
-                                                <div className="flex items-start gap-3">
-                                                    {evt.poster_url ? (
-                                                        <img
-                                                            src={getAssetUrl(evt.poster_url)}
-                                                            alt={evt.title}
-                                                            className="w-16 h-24 object-cover rounded-xl border border-[#272B35] shrink-0"
-                                                        />
-                                                    ) : (
-                                                        <div className="w-16 h-24 rounded-xl bg-[#171A21] border border-[#272B35] flex items-center justify-center text-[#9CA3AF] shrink-0">
-                                                            {evt.type === 'MOVIE' ? <Film className="w-6 h-6" /> : <Music className="w-6 h-6" />}
-                                                        </div>
-                                                    )}
+                                                <div className="flex items-start gap-3.5">
+                                                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border ${
+                                                        evt.type === 'MOVIE' 
+                                                            ? 'bg-[#22D3EE]/10 text-[#22D3EE] border-[#22D3EE]/20' 
+                                                            : 'bg-[#7C5CFF]/10 text-[#7C5CFF] border-[#7C5CFF]/20'
+                                                    }`}>
+                                                        {evt.type === 'MOVIE' ? <Film className="w-6 h-6" /> : <Music className="w-6 h-6" />}
+                                                    </div>
 
                                                     <div className="space-y-1 min-w-0 flex-1">
                                                         <div className="flex items-center gap-1.5">

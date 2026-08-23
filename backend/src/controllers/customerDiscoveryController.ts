@@ -250,7 +250,7 @@ export const getCustomerShow = async (req: AuthRequest, res: Response): Promise<
         }
 
         const dbRes = await pool.query(`
-            SELECT s.*, v.name as venue_name, e.title as event_title, e.poster_url as event_poster_url
+            SELECT s.*, v.name as venue_name, e.title as event_title
             FROM Shows s
             JOIN Venues v ON s.venue_id = v.id
             JOIN Events e ON s.event_id = e.id

@@ -59,11 +59,10 @@ describe('CineTicket F9.1: Auth & Poster Serving Test Suite', () => {
         assert.equal(res.status, 401);
     });
 
-    it('3. Poster Serving: Static asset endpoint serves images from uploads directory', async () => {
-        const res = await request(app)
-            .get('/uploads/posters/b31826e5-dd0d-44ac-b918-a3436024f1d9.webp');
+    it('3. Health Check: Endpoint responds with HTTP 200 ok', async () => {
+        const res = await request(app).get('/healthz');
         assert.equal(res.status, 200);
-        assert.match(res.headers['content-type'], /image/i);
+        assert.deepEqual(res.body, { status: 'ok' });
     });
 });
 

@@ -2,12 +2,12 @@ import { pool } from '../db/pool.js';
 import { Event, UpdateEventRequestDTO, OrganiserEventWithStats, OrganiserDashboardMetrics } from '../types/event.js';
 
 export class EventRepository {
-    async create(title: string, type: string, organiserId: string, description?: string, posterUrl?: string): Promise<Event> {
+    async create(title: string, type: string, organiserId: string, description?: string): Promise<Event> {
         const res = await pool.query(
-            `INSERT INTO Events (title, type, organiser_id, description, poster_url) 
-             VALUES ($1, $2, $3, $4, $5) 
+            `INSERT INTO Events (title, type, organiser_id, description) 
+             VALUES ($1, $2, $3, $4) 
              RETURNING *`,
-            [title, type, organiserId, description || null, posterUrl || null]
+            [title, type, organiserId, description || null]
         );
         return res.rows[0];
     }
@@ -167,10 +167,6 @@ export class EventRepository {
             if (updates.description !== undefined) {
                 setClauses.push(`description = $${idx++}`);
                 values.push(updates.description);
-            }
-            if (updates.poster_url !== undefined) {
-                setClauses.push(`poster_url = $${idx++}`);
-                values.push(updates.poster_url);
             }
             if (updates.status !== undefined) {
                 setClauses.push(`status = $${idx++}`);

@@ -193,7 +193,7 @@ export class ShowRepository {
 
             // 1. Verify existence and ownership
             const checkRes = await client.query(`
-                SELECT s.*, e.organiser_id, e.title as event_title, e.type as event_type, e.poster_url as event_poster_url, v.name as venue_name
+                SELECT s.*, e.organiser_id, e.title as event_title, e.type as event_type, v.name as venue_name
                 FROM Shows s
                 JOIN Events e ON s.event_id = e.id
                 JOIN Venues v ON s.venue_id = v.id
@@ -281,7 +281,6 @@ export class ShowRepository {
                         booking_reference: b.booking_reference,
                         event_title: showData.event_title || 'Event',
                         event_type: showData.event_type || 'MOVIE',
-                        event_poster_url: showData.event_poster_url || null,
                         start_time: showData.start_time,
                         end_time: showData.end_time,
                         venue_name: showData.venue_name || 'Venue',

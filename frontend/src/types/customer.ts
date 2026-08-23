@@ -5,7 +5,6 @@ export interface Event {
     id: string;
     title: string;
     description?: string | null;
-    poster_url?: string | null;
     type: EventType;
     status: 'DRAFT' | 'PUBLISHED';
     organiser_id: string;
@@ -155,7 +154,6 @@ export interface CustomerBookingSummary extends BookingWithItems {
     event_id?: string;
     event_title?: string;
     event_type?: EventType;
-    event_poster_url?: string;
     venue_id?: string;
     venue_name?: string;
     confirmation_email_status?: EmailOutboxStatus | null;
@@ -202,7 +200,6 @@ export interface CustomerWaitlist {
     status: 'ACTIVE' | 'FULFILLED' | 'CANCELLED';
     updated_at: string;
     event_title?: string;
-    event_poster_url?: string | null;
     venue_name?: string;
     category_name?: string;
     start_time?: string;
@@ -226,7 +223,6 @@ export interface CustomerWaitlistOffer {
     quantity?: number;
     event_title?: string;
     event_type?: EventType;
-    event_poster_url?: string | null;
     venue_name?: string;
     category_name?: string;
     start_time?: string;
