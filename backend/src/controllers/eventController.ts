@@ -3,6 +3,7 @@ import { AuthRequest } from '../middleware/auth.js';
 import { eventRepo } from '../repositories/eventRepository.js';
 import { CreateEventRequestDTO, UpdateEventRequestDTO } from '../types/event.js';
 import { pool } from '../db/pool.js';
+import { uploadImageBuffer, deleteCloudinaryImage } from '../services/cloudinaryService.js';
 
 export const createEvent = async (req: AuthRequest, res: Response): Promise<void> => {
     try {
@@ -183,7 +184,18 @@ export const deleteEvent = async (req: AuthRequest, res: Response): Promise<void
             return;
         }
 
+        // Get event before deletion to retrieve poster_url for cleanup
+        const eventToDelete = await eventRepo.getById(eventId, organiserId);
+
         await eventRepo.deleteEvent(eventId, organiserId);
+
+        // If event had a Cloudinary poster, clean it up safely
+        if (eventToDelete?.poster_url) {
+            deleteCloudinaryImage(eventToDelete.poster_url).catch((err) => {
+                console.warn('Deleted event poster cleanup error (non-fatal):', err.message);
+            });
+        }
+
         res.status(200).json({ message: 'Event permanently deleted successfully' });
     } catch (error: any) {
         if (error.message && error.message.startsWith('NOT_FOUND:')) {
@@ -208,12 +220,22 @@ export const uploadPoster = async (req: AuthRequest, res: Response): Promise<voi
         const eventId = req.params.eventId as string;
         const organiserId = req.user!.userId;
 
-        if (!req.file) {
+        if (!req.file || !req.file.buffer) {
             res.status(400).json({ error: 'No file uploaded or invalid file format' });
             return;
         }
 
-        const posterUrl = `/uploads/posters/${req.file.filename}`;
+        // Fetch existing event to check for old Cloudinary poster cleanup
+        const existingEvent = await eventRepo.getById(eventId, organiserId);
+        if (!existingEvent) {
+            res.status(404).json({ error: 'Event not found or unauthorized' });
+            return;
+        }
+
+        // Upload buffer directly to Cloudinary
+        const uploadResult = await uploadImageBuffer(req.file.buffer, 'cineticket/posters');
+        const posterUrl = uploadResult.secure_url;
+
         const updatedEvent = await eventRepo.update(eventId, organiserId, { poster_url: posterUrl });
 
         if (!updatedEvent) {
@@ -221,10 +243,17 @@ export const uploadPoster = async (req: AuthRequest, res: Response): Promise<voi
             return;
         }
 
+        // If replacing an old Cloudinary poster, clean up old asset asynchronously
+        if (existingEvent.poster_url && existingEvent.poster_url !== posterUrl) {
+            deleteCloudinaryImage(existingEvent.poster_url).catch((err) => {
+                console.warn('Old poster cleanup error (non-fatal):', err.message);
+            });
+        }
+
         res.status(200).json({ message: 'Poster uploaded successfully', poster_url: posterUrl, event: updatedEvent });
     } catch (error: any) {
         console.error('Upload Poster Error:', error);
-        res.status(500).json({ error: 'Internal server error' });
+        res.status(500).json({ error: error.message || 'Internal server error' });
     }
 };
 
