@@ -32,6 +32,10 @@ app.use(requestLogger);
 // Serve uploaded static files
 app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
 
+app.get('/healthz', (_req, res) => {
+    res.status(200).json({ status: 'ok' });
+});
+
 app.use('/health', healthRouter);
 app.use('/auth', authRouter);
 
