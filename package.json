@@ -1,0 +1,23 @@
+{
+  "name": "ticket-booking-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CineTicket — High-Concurrency Ticket Booking System",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test",
+    "demo:seed": "npm --prefix backend run demo:seed",
+    "demo:cleanup": "npm --prefix backend run demo:cleanup"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

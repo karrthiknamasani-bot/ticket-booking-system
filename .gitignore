@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build and distribution artifacts
+dist/
+**/dist/
+build/
+**/build/
+
+# Logs and coverage
+coverage/
+*.log
+**/*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Uploads and temporary runtime files
+backend/uploads/posters/*
+!backend/uploads/posters/.gitkeep
+backend/backend_test_results.json
+

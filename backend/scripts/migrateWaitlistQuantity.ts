@@ -1,0 +1,1 @@
+import { pool } from '../src/db/pool.js'; async function migrate() { console.log('Adding quantity column to Waitlists...'); await pool.query('ALTER TABLE Waitlists ADD COLUMN IF NOT EXISTS quantity INT NOT NULL DEFAULT 1;'); console.log('Waitlists.quantity migrated successfully.'); await pool.end(); } migrate();
