@@ -586,6 +586,11 @@ export class EmailService {
             second: '2-digit'
         });
 
+        const rawLink = data.bookingLink || `${config.appBaseUrl}/bookings`;
+        const bookingLink = rawLink.startsWith('http')
+            ? rawLink
+            : `${config.appBaseUrl}${rawLink.startsWith('/') ? '' : '/'}${rawLink}`;
+
         const seatListHtml = (data.seats && data.seats.length > 0)
             ? data.seats.map(s => `<span style="display:inline-block;background:#2d1e45;color:#d8b4fe;padding:4px 10px;border-radius:6px;font-size:12px;margin:3px 4px 3px 0;border:1px solid #581c87;">Seat ${s.row}${s.col}${s.categoryName ? ` · ${s.categoryName}` : ''}</span>`).join(' ')
             : `<span style="display:inline-block;background:#2d1e45;color:#d8b4fe;padding:4px 10px;border-radius:6px;font-size:12px;margin:3px 4px 3px 0;border:1px solid #581c87;">${data.quantity} × ${data.categoryName} Seat(s)</span>`;
@@ -694,7 +699,7 @@ export class EmailService {
                             <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:12px;">
                                 <tr>
                                     <td align="center">
-                                        <a href="${data.bookingLink}" style="display:inline-block;width:100%;padding:16px 24px;background:linear-gradient(135deg,#7c5cff,#6366f1);color:#ffffff;text-decoration:none;font-size:15px;font-weight:800;border-radius:10px;text-align:center;box-sizing:border-box;box-shadow:0 4px 20px rgba(124,92,255,0.4);">
+                                        <a href="${bookingLink}" style="display:inline-block;width:100%;padding:16px 24px;background:linear-gradient(135deg,#7c5cff,#6366f1);color:#ffffff;text-decoration:none;font-size:15px;font-weight:800;border-radius:10px;text-align:center;box-sizing:border-box;box-shadow:0 4px 20px rgba(124,92,255,0.4);">
                                             COMPLETE BOOKING
                                         </a>
                                     </td>
@@ -723,7 +728,7 @@ export class EmailService {
             to: data.to,
             subject: '🎟️ Tickets are available — CineTicket',
             html,
-            text: `Good news! ${data.quantity} ticket(s) in ${data.categoryName} are now available for you for ${data.eventTitle} at ${data.venueName}. Complete your booking before ${formattedExpiry} at: ${data.bookingLink}`
+            text: `Good news! ${data.quantity} ticket(s) in ${data.categoryName} are now available for you for ${data.eventTitle} at ${data.venueName}. Complete your booking before ${formattedExpiry} at: ${bookingLink}`
         });
     }
 

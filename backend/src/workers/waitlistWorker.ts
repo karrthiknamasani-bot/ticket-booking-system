@@ -198,7 +198,7 @@ export class WaitlistWorker {
                 seats: seatsData,
                 price_minor: priceMinor,
                 total_amount_minor: totalAmountMinor,
-                booking_link: `/customer/waitlist-offers/${offer.id}/accept?token=${offer.token}`
+                booking_link: `${config.appBaseUrl}/bookings`
             };
 
             await client.query(`

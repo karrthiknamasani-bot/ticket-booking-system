@@ -206,7 +206,7 @@ describe('Booking Email & Outbox Worker Integration', () => {
                 token: offerToken,
                 expires_at: new Date(Date.now() + 600000).toISOString(),
                 event_title: 'test-eml-evt',
-                booking_link: `/customer/waitlist-offers/${offerId}/accept?token=${offerToken}`
+                booking_link: `${config.appBaseUrl}/bookings`
             };
 
             await client.query("INSERT INTO Outbox_Emails (waitlist_offer_id, payload, status) VALUES ($1, $2, 'PENDING')", [offerId, JSON.stringify(emailPayload)]);

@@ -86,7 +86,10 @@ export class EmailWorker {
                     throw new Error('Malformed payload: Missing token or expires_at for waitlist offer');
                 }
 
-                const bookingLink = payload.booking_link || `${config.appBaseUrl}/customer/waitlist-offers/${payload.waitlist_offer_id || email.waitlist_offer_id}/accept?token=${token}`;
+                const rawBookingLink = payload.booking_link || `${config.appBaseUrl}/bookings`;
+                const bookingLink = rawBookingLink.startsWith('http')
+                    ? rawBookingLink
+                    : `${config.appBaseUrl}${rawBookingLink.startsWith('/') ? '' : '/'}${rawBookingLink}`;
 
                 sendResult = await emailService.sendWaitlistOffer({
                     to: payload.to,
