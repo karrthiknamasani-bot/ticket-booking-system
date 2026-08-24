@@ -4,23 +4,59 @@ CineTicket is an enterprise-grade, high-concurrency event ticketing and seat res
 
 ---
 
-## 🌐 Hosted Deployments
+## 🌐 Hosted Application
 
-| Component | Production URL | Status |
-| :--- | :--- | :--- |
-| **Frontend Application** | [https://ticket-booking-system-frontend-sage.vercel.app](https://ticket-booking-system-frontend-sage.vercel.app) | Live on Vercel |
-| **Backend API Service** | [https://cineticket-backend.onrender.com](https://cineticket-backend.onrender.com) | Live on Render |
-| **Health Check Endpoint** | [https://cineticket-backend.onrender.com/healthz](https://cineticket-backend.onrender.com/healthz) | Returns `{"status":"ok"}` (HTTP 200) |
+**Live Application:**  
+[https://ticket-booking-system-frontend-sage.vercel.app](https://ticket-booking-system-frontend-sage.vercel.app)
+
+**Backend API Service:**  
+[https://cineticket-backend.onrender.com](https://cineticket-backend.onrender.com)
+
+**Health Check Endpoint:**  
+[https://cineticket-backend.onrender.com/healthz](https://cineticket-backend.onrender.com/healthz) `{"status":"ok"}`
+
+---
+
+## 🔑 Demo Credentials
+
+### Admin
+- **Email:** `admin.demo@cineticket.com`
+- **Password:** `CineTicket@Admin2026`
+
+### Organiser
+- **Email:** `organiser.demo@cineticket.com`
+- **Password:** `CineTicket@Org2026`
+
+### Customer
+- **Login with your Gmail**
+- If you do not have an account, use the Customer Registration option and register with your own Gmail address.
 
 ---
 
 ## 📋 Table of Contents
 
+- [Hosted Application](#-hosted-application)
+- [Demo Credentials](#-demo-credentials)
 - [Project Overview](#-project-overview)
 - [Key Features](#-key-features)
 - [Technology Stack](#-technology-stack)
 - [System Architecture](#-system-architecture)
 - [Project Structure](#-project-structure)
+- [System Design Document](#-system-design-document)
+- [Local Setup & Development](#-local-setup--development)
+- [Environment Variables](#-environment-variables)
+- [Database Schema & Migrations](#-database-schema--migrations)
+- [Seat Map Data Model](#-seat-map-data-model)
+- [Seat Hold & TTL Management](#-seat-hold--ttl-management)
+- [Concurrency Protection & Anti-Collision](#-concurrency-protection--anti-collision)
+- [Real-Time Seat Synchronization](#-real-time-seat-synchronization)
+- [Fair Waitlist & Time-Limited Offers](#-fair-waitlist--time-limited-offers)
+- [QR Code Generation & Transactional Emails](#-qr-code-generation--transactional-emails)
+- [API Reference Documentation](#-api-reference-documentation)
+- [Authentication & Role-Based Access Control](#-authentication--role-based-access-control)
+- [Payment Integration](#-payment-integration)
+- [Security & Compliance](#-security--compliance)
+- [Automated Testing & Verification](#-automated-testing--verification)
 - [Local Setup & Development](#-local-setup--development)
 - [Environment Variables](#-environment-variables)
 - [Database Schema & Migrations](#-database-schema--migrations)
@@ -153,6 +189,9 @@ In high-demand ticketing scenarios (e.g., blockbuster movie premieres or concert
 ticket-booking-system/
 ├── .env.example                     # Root environment configuration template
 ├── package.json                     # Workspace root configuration (workspaces: backend, frontend)
+├── system-design.md                 # Complete system design & concurrency specifications
+├── database-design.md               # Relational database architecture & schema reference
+├── demo-credentials.txt             # Evaluator credentials reference
 ├── backend/
 │   ├── .env.example                 # Backend environment variables reference
 │   ├── package.json                 # Backend dependencies & execution scripts
@@ -196,6 +235,13 @@ ticket-booking-system/
     │   ├── types/                   # Frontend shared interfaces
     │   └── tests/                   # Vitest component & workflow test suites
 ```
+
+---
+
+## 📑 System Design Document
+
+For in-depth technical explanations covering transaction isolation levels, mathematical lock ordering proofs, waitlist state machines, and failover mechanics, refer to:
+👉 **[system-design.md](system-design.md)**
 
 ---
 
