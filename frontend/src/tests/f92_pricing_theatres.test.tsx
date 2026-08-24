@@ -32,9 +32,9 @@ vi.mock('../api/customer', () => ({
                     shows: [
                         {
                             id: 'sh-1',
-                            start_time: '2026-08-24T10:00:00.000Z',
-                            end_time: '2026-08-24T13:00:00.000Z',
-                            booking_ends_at: '2026-08-24T09:45:00.000Z',
+                            start_time: new Date(Date.now() + 24 * 3600 * 1000).toISOString(),
+                            end_time: new Date(Date.now() + 27 * 3600 * 1000).toISOString(),
+                            booking_ends_at: new Date(Date.now() + 23 * 3600 * 1000).toISOString(),
                             starting_price_minor: 15000,
                             available_seats_count: 85,
                             total_seats_count: 100,
@@ -42,9 +42,9 @@ vi.mock('../api/customer', () => ({
                         },
                         {
                             id: 'sh-2',
-                            start_time: '2026-08-24T18:30:00.000Z',
-                            end_time: '2026-08-24T21:30:00.000Z',
-                            booking_ends_at: '2026-08-24T18:15:00.000Z',
+                            start_time: new Date(Date.now() + 30 * 3600 * 1000).toISOString(),
+                            end_time: new Date(Date.now() + 33 * 3600 * 1000).toISOString(),
+                            booking_ends_at: new Date(Date.now() + 29 * 3600 * 1000).toISOString(),
                             starting_price_minor: 25000,
                             available_seats_count: 0,
                             total_seats_count: 100,
@@ -118,8 +118,8 @@ describe('CineTicket F9.2: Frontend Theatres & Showtimes Discovery Suite', () =>
         expect(await screen.findByText('CineTicket Grand Cinema')).toBeInTheDocument();
 
         // Showtimes & Starting Prices
-        expect(screen.getByText(/₹150 onwards/i)).toBeInTheDocument();
-        expect(screen.getByText(/SOLD OUT/i)).toBeInTheDocument();
+        expect(await screen.findByText(/₹150 onwards/i)).toBeInTheDocument();
+        expect(await screen.findByText(/SOLD OUT/i)).toBeInTheDocument();
     });
 
     it('2. SelectionSummary renders individual seat prices and calculated total', () => {

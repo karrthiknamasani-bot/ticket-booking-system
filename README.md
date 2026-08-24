@@ -377,10 +377,10 @@ The database schema is strictly normalized and enforced with foreign key cascade
 ### Migration Management
 Migrations are located in `backend/migrations/*.sql`. The repository intentionally uses raw, idempotent SQL scripts without third-party ORM migration overhead:
 - `001_initial_schema.sql`: Core schema, constraints, composite foreign keys, and immutability triggers.
-- `002_add_event_description_poster.sql`: Extended event metadata.
+- `002_add_event_description_poster.sql`: Historical migration that added event description and poster URL (poster storage was subsequently removed).
 - `003_add_waitlist_quantity.sql`: Multi-seat waitlist support.
 - `004_add_password_reset_tokens.sql`: Password recovery schema and indices.
-- `005_remove_poster_url.sql`: Drop column script cleanly removing poster file fields.
+- `005_remove_poster_url.sql`: Drop column script that cleanly and permanently removes `poster_url` from `Events`.
 
 ---
 
@@ -586,8 +586,9 @@ npm run test:frontend
 ```
 
 ### Verified Test Suites:
-- **`f91_auth_poster.test.ts`:** Registration, login, RBAC protection, and sanitized data models.
+- **`f91_auth_poster.test.ts`:** User registration, credential authentication, JWT token generation, unauthorized rejection, and health check validation.
 - **`f92_pricing_theatres.test.ts`:** Multi-tier seat pricing, venue layout builders, and capacity checks.
+- **`f93_organiser_lifecycle.test.ts`:** Organiser event creation, show scheduling, and publishing workflows.
 - **`f94_waitlist_e2e.test.ts`:** Multi-quantity waitlist queues, FIFO ordering, and cancellation cascade triggers.
 - **`f95_password_waitlist_expiry.test.ts`:** Password recovery flows, hold TTL expiry, and waitlist offer time windows.
 - **`waitlist_double_offer.test.ts`:** Concurrency checks ensuring serialized single-offer invariants under high load.

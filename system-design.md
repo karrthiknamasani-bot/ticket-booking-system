@@ -8,8 +8,7 @@ CineTicket is a ticket booking system built with Node.js, Express, PostgreSQL, a
 
 One of the main problems we needed to solve was abandoned checkouts. If a customer selects seats and leaves without paying, those seats cannot remain blocked forever.
 
-When a customer picks seats, the frontend sends a hold request to `POST /customer/holds`. The backend checks that every requested seat is currently `AVAILABLE`, creates a record in `Holds`, and sets an expiration timestamp:
-$$\text{expires\_at} = \text{NOW}() + 600\text{ seconds (10 minutes)}$$
+When a customer picks seats, the frontend sends a hold request to `POST /customer/holds`. The backend checks that every requested seat is currently `AVAILABLE`, creates a record in `Holds`, and sets an expiration timestamp: `expires_at = NOW() + 600 seconds (10 minutes)`.
 
 The associated `ShowSeats` records transition from `AVAILABLE` to `HELD`.
 
