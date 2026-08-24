@@ -189,9 +189,10 @@ In high-demand ticketing scenarios (e.g., blockbuster movie premieres or concert
 ticket-booking-system/
 ├── .env.example                     # Root environment configuration template
 ├── package.json                     # Workspace root configuration (workspaces: backend, frontend)
-├── system-design.md                 # Complete system design & concurrency specifications
+├── architecture.md                  # Comprehensive platform architecture and component design
+├── system-design.md                 # Dedicated system design write-up (holds, TTL, concurrency, waitlists)
 ├── database-design.md               # Relational database architecture & schema reference
-├── demo-credentials.txt             # Evaluator credentials reference
+├── demo-credentials.txt             # Evaluator demo credentials reference
 ├── backend/
 │   ├── .env.example                 # Backend environment variables reference
 │   ├── package.json                 # Backend dependencies & execution scripts
@@ -238,10 +239,11 @@ ticket-booking-system/
 
 ---
 
-## 📑 System Design Document
+## 📑 Architecture & System Design Documentation
 
-For in-depth technical explanations covering transaction isolation levels, mathematical lock ordering proofs, waitlist state machines, and failover mechanics, refer to:
-👉 **[system-design.md](system-design.md)**
+- **[architecture.md](architecture.md):** Comprehensive platform architecture, module breakdown, and engineering specifications.
+- **[system-design.md](system-design.md):** Dedicated Deliverable #4 write-up covering seat holds, 10-minute TTL, PostgreSQL concurrency locking, real-time WebSockets, and the FIFO waitlist engine.
+- **[database-design.md](database-design.md):** Relational schema diagrams, constraints, table structures, and entity-relationship models.
 
 ---
 
