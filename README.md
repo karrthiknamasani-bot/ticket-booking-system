@@ -57,20 +57,8 @@ CineTicket is an enterprise-grade, high-concurrency event ticketing and seat res
 - [Payment Integration](#-payment-integration)
 - [Security & Compliance](#-security--compliance)
 - [Automated Testing & Verification](#-automated-testing--verification)
-- [Local Setup & Development](#-local-setup--development)
-- [Environment Variables](#-environment-variables)
-- [Database Schema & Migrations](#-database-schema--migrations)
-- [Seat Map Data Model](#-seat-map-data-model)
-- [Seat Hold & TTL Management](#-seat-hold--ttl-management)
-- [Concurrency Protection & Anti-Collision](#-concurrency-protection--anti-collision)
-- [Real-Time Seat Synchronization](#-real-time-seat-synchronization)
-- [Fair Waitlist & Time-Limited Offers](#-fair-waitlist--time-limited-offers)
-- [QR Code Generation & Transactional Emails](#-qr-code-generation--transactional-emails)
-- [API Reference Documentation](#-api-reference-documentation)
-- [Authentication & Role-Based Access Control](#-authentication--role-based-access-control)
-- [Payment Integration](#-payment-integration)
-- [Security & Compliance](#-security--compliance)
-- [Automated Testing & Verification](#-automated-testing--verification)
+- [Concurrency & Seat Reservation Flow](#-concurrency--seat-reservation-flow)
+- [Supporting Documentation](#-supporting-documentation)
 
 ---
 
@@ -593,3 +581,57 @@ npm run test:frontend
 - **`f95_password_waitlist_expiry.test.ts`:** Password recovery flows, hold TTL expiry, and waitlist offer time windows.
 - **`waitlist_double_offer.test.ts`:** Concurrency checks ensuring serialized single-offer invariants under high load.
 - **`email.test.ts`:** Transactional outbox processing, QR pass generation, and Brevo API payloads.
+
+
+---
+
+## 🔄 Concurrency & Seat Reservation Flow
+
+\\mermaid
+sequenceDiagram
+    actor C1 as Customer A
+    actor C2 as Customer B
+    participant API as Express API
+    participant PG as PostgreSQL
+    participant WS as Socket.IO
+    participant W as Background Workers
+
+    C1->>API: POST /customer/holds (seats: [S2, S1])
+    C2->>API: POST /customer/holds (seats: [S1, S2])
+    API->>PG: BEGIN; SELECT ... WHERE id IN (S1, S2) ORDER BY id ASC FOR UPDATE
+    Note over PG: Customer A acquires deterministic ascending row locks
+    PG-->>API: Seats AVAILABLE -> transition to HELD (expires_at = NOW + TTL)
+    API->>WS: Emit seat_update (HELD) to show:<showId>
+    API-->>C1: 201 Created (holdId)
+    Note over PG: Customer B transaction unblocks and reads status = HELD
+    PG-->>API: Conflict detected -> ROLLBACK
+    API-->>C2: 409 Conflict (Seat already held)
+
+    alt Checkout Completed
+        C1->>API: POST /customer/bookings (holdId, idempotencyKey)
+        API->>PG: Verify hold active -> INSERT Bookings & Outbox_Emails -> Seats BOOKED
+        API->>WS: Emit seat_update (BOOKED)
+        W->>C1: Send QR Ticket Email via Brevo
+    else Hold Abandoned (TTL Expired)
+        W->>PG: HoldExpiryWorker (FOR UPDATE SKIP LOCKED) -> Release seats
+        W->>PG: WaitlistWorker -> Offer seats to FIFO queue leader
+        W->>WS: Broadcast seat_update
+    end
+\\r
+
+---
+
+## 📚 Supporting Documentation
+
+| Document | Description |
+| :--- | :--- |
+| [System Architecture](architecture.md) | Decoupled client-server architecture and role-isolated workspace design |
+| [Database Design](database-design.md) | Complete 16-table PostgreSQL schema, constraints, and triggers |
+| [System Design Write-up](system-design.md) | Hold TTL, pessimistic locking, FIFO waitlist, and outbox email design |
+| [Requirements Specification](requirements.md) | Traceability matrix (REQ-001 through REQ-041) |
+| [End-to-End Workflows](docs/WORKFLOW.md) | Detailed seat hold, payment, cancellation, and waitlist state machines |
+| [Testing Guide](docs/TESTING.md) | Backend (Jest/Supertest/PGlite) and frontend (Vitest) test instructions |
+| [Contributing Guidelines](CONTRIBUTING.md) | Branching, coding standards, and PR checklist |
+| [Security Policy](SECURITY.md) | Security architecture, demo credential scope, and vulnerability reporting |
+
+> **Note on \HOLD_TTL_SECONDS\:** \ackend/.env.example\ configures \HOLD_TTL_SECONDS=600\ (10 minutes). If the environment variable is omitted, \ackend/src/config/env.ts\ falls back to \900\ seconds (15 minutes).
